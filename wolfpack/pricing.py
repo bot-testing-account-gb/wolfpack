@@ -8,7 +8,7 @@ def apply_discount(price: float, percent: float) -> float:
     if not 0 <= percent <= 100:
         raise ValueError("percent must be 0..100")
     percent = min(percent, MAX_DISCOUNT)
-    return round(price * (1 - percent), 2)
+    return round(price * (1 - percent / 100), 2)
 
 
 def basket_total(prices: list[float], tax_rate: float = 0.18) -> float:
